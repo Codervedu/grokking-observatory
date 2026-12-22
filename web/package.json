@@ -1,0 +1,16 @@
+{
+  "name": "grokking-observatory-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types test/*.test.ts",
+    "build": "esbuild src/main.ts --bundle --minify --target=es2022 --outfile=../docs/app.js",
+    "dev": "esbuild src/main.ts --bundle --target=es2022 --outfile=../docs/app.js --servedir=../docs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.9.0"
+  }
+}

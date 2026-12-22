@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grokking Observatory</title>
+<meta name="description" content="Play back the training of a tiny neural network that memorises, looks stuck, then suddenly understands arithmetic.">
+<meta property="og:title" content="Grokking Observatory">
+<meta property="og:description" content="Watch a tiny neural network memorise, look stuck, then suddenly understand.">
+<meta property="og:image" content="preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='11' fill='none' stroke='%23f47230' stroke-width='5'/></svg>">
+<link rel="preload" href="fonts/alegreya-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap intro">
+  <h1>Watch a neural network stop memorising and start understanding</h1>
+  <p>This tiny network is learning to add on a clock with 113 hours. It gets every practice question right almost at once, yet fails nearly every new one. Keep training and, long after it looks finished, it works out the rule. Researchers call this grokking.</p>
+</header>
+
+<main>
+<section class="stage" id="stage" aria-label="Training playback">
+  <div class="wrap">
+    <div class="status">
+      <p class="now"><strong id="phase">Loading the recording</strong> <span id="phase-detail"></span></p>
+      <p class="run-name">Showing: <span id="run-name"></span></p>
+    </div>
+    <div class="views">
+      <figure class="map">
+        <canvas id="map" tabindex="0" role="img" aria-label="Every sum a + b as a square of 113 by 113 cells. A cell is filled when the network answers it correctly."></canvas>
+        <figcaption>Every possible sum, one cell each. A cell fills in when the network gets it right.</figcaption>
+      </figure>
+      <figure class="ring">
+        <canvas id="ring" role="img" aria-label="The 113 numbers as the network places them, joined in clock order."></canvas>
+        <figcaption>The 113 numbers, placed where the network puts them. The thread joins them in the order of one hidden rhythm.</figcaption>
+      </figure>
+      <div class="small-rings" id="small-rings" role="group" aria-label="Choose a rhythm to enlarge"></div>
+    </div>
+    <div class="asked">
+      <p class="answer" id="answer" aria-live="polite">Pick a cell in the square to ask the network that sum.</p>
+      <p><span class="key seen">Practised sums</span> <span class="key unseen">Sums it has never seen</span></p>
+    </div>
+    <div class="player">
+      <button id="play" type="button">Play</button>
+      <div class="timeline">
+        <svg id="curve" role="img" aria-label="Accuracy on practised and never-seen questions through training"></svg>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Training step">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap gallery" id="gallery">
+  <h2>Change one setting</h2>
+  <p>Six networks, trained the same way except for one change each. Pick one to play it above.</p>
+  <div id="recipes" class="recipes"></div>
+  <details>
+    <summary>The numbers as a table</summary>
+    <div class="scroll"><table id="table"></table></div>
+  </details>
+</section>
+
+<section class="wrap reading">
+  <h2>What the rings mean</h2>
+  <p>Nobody told the network that numbers on a clock go round in a circle. It starts with a random position for each number, which is why the thread begins as a scribble.</p>
+  <p>To add on a clock, it helps to turn each number into an angle. Adding numbers then becomes adding angles, and passing twelve, or here 113, takes care of itself. The network finds this trick on its own. It uses several circles at once, each going round at a different speed, because one circle alone makes nearby answers hard to tell apart.</p>
+  <h3>The rhythms it settles on</h3>
+  <p>Each bar is one possible speed. At first the network spreads its effort over all 56. By the end a run that groks relies on a handful. This chart follows the playback above, now at step <span id="spec-step">0</span>.</p>
+  <svg id="spectrum" role="img" aria-label="Share of the number vectors at each of 56 frequencies"></svg>
+  <h3>Does it need them?</h3>
+  <p id="ablation"></p>
+  <h2>Why it takes so long</h2>
+  <p>Memorising is quick to learn but expensive to store, because every answer needs its own bit of weight. Weight decay steadily shrinks every weight the network does not keep earning. The rule is slow to find but cheap to keep, so in the end it wins and the memorised answers fade.</p>
+  <p>The gallery lets you check that story. Take the weight decay away, or shuffle the answers so there is no rule to find, and see what happens.</p>
+  <p>This explanation comes from <a href="https://arxiv.org/abs/2301.05217">Nanda and colleagues (2023)</a>, whose network design this project follows. Grokking was first described by <a href="https://arxiv.org/abs/2201.02177">Power and colleagues (2022)</a>.</p>
+</section>
+</main>
+<footer class="wrap"><p>Every frame is a recording of a real training run. The training code, the analysis and this page are in the repository.</p></footer>
+<noscript><p class="wrap">This page needs JavaScript to play the recordings.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
