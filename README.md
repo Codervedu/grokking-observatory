@@ -2,9 +2,11 @@
 
 Watch a tiny neural network memorise its homework, look stuck for thousands of steps, then suddenly understand arithmetic.
 
+**[Play with it in your browser](https://codervedu.github.io/grokking-observatory/)**
+
 ![A square of 12,769 sums fills in blue as the network memorises, then floods orange as it learns to answer sums it has never seen. Beside it, a tangle of thread opens into a circle.](docs/grokking.gif)
 
-Every frame is a recording of a real training run. Play with it on your own machine:
+Every frame is a recording of a real training run. To run the page on your own machine:
 
 ```bash
 python -m http.server 8000 -d docs    # then open http://localhost:8000
